@@ -3,6 +3,9 @@ public class MetroSimulator{
 		// make all stations
 		public static EndStation va_square;
 		public static Station clarendon;
+		// Top-level static station objects used by tests. They are public
+		// so the unit tests can reference them directly (for tripLength
+		// checks and connectivity assertions).
 		public static Station court_house;
 		public static Station rosslyn;
 		public static Station foggy_bottom;
@@ -65,8 +68,18 @@ public class MetroSimulator{
 
 	public static EndStation makeOrangeLine(){
 		va_square.connect(clarendon);
-		
-		//connect the other stations here
+		clarendon.connect(court_house);
+		court_house.connect(rosslyn);
+		rosslyn.connect(foggy_bottom);
+		foggy_bottom.connect(farragut_west);
+		farragut_west.connect(mcpherson_square);
+		mcpherson_square.connect(metro_center);
+		metro_center.connect(federal_triangle);
+		federal_triangle.connect(smithsonian);
+
+		// make va_square and smithsonian ends
+		va_square.makeEnd();
+		smithsonian.makeEnd();
 
 		return va_square;
 
@@ -74,16 +87,30 @@ public class MetroSimulator{
 
 	public static EndStation makeRedLine(){
 		woodley_park.connect(dupont_circle);
-		
-		//connect the other stations here
+	dupont_circle.connect(farragut_north);
+	// do not connect farragut_north -> metro_center as primary; add as transfer instead
+	metro_center.addTransferStationPrev(farragut_north);
+		metro_center.addTransferStationNext(gallery_place);
+		gallery_place.connect(judiciary_square);
+
+		// make ends
+		woodley_park.makeEnd();
+		judiciary_square.makeEnd();
 
 		return woodley_park;
 	}
 
 	public static EndStation makePurpleLine(){
 		s1.connect(s2);
-		
-		//connect the other stations here
+	s2.connect(s3);
+	// do not connect s3 -> metro_center as primary; add as transfer instead
+	metro_center.addTransferStationPrev(s3);
+		metro_center.addTransferStationNext(s4);
+		s4.connect(s5);
+
+		// make ends
+		s1.makeEnd();
+		s5.makeEnd();
 
 		return s1;
 	}
