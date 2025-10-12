@@ -34,7 +34,7 @@ public class Station{
     public Station(String color, String name){
         this.lineColor = color;
         this.name = name;
-        this.inService = true;
+        this.inService = true; 
         this.prev = null;
         this.next = null;
     }
