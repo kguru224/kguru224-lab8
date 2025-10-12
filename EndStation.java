@@ -1,9 +1,7 @@
 /**
- * EndStation is a station at the end of a line. The special behavior is
- * that an end station's previous and next should both point to the single
- * connecting neighbor after makeEnd() is called. For example, if an
- * EndStation has a next but no prev, calling makeEnd() makes prev point
- * to the same station as next (and vice versa).
+ * Station at the end of the line. 
+ * End station's previous and next should both point to the single 
+ * connecting neighbor after makeEnd() is called. 
  */
 public class EndStation extends Station{
 
@@ -11,11 +9,9 @@ public class EndStation extends Station{
         super(lineColor, name); 
     }
 
-    /**
+    /**.
      * After building the line, call makeEnd() on end stations so that both
-     * prev and next point to the single neighbor. Tests rely on this so
-     * that printing an end station shows the neighbor in both previous and
-     * next positions.
+     * prev and next point to the single neighbor. 
      */
     public void makeEnd(){
         if (prev != null && next == null) {
@@ -27,7 +23,7 @@ public class EndStation extends Station{
     }
 
     /**
-     * toString must match the exact test formatting for an end station.
+     * toString based on the unit test
      */
     @Override
     public String toString() {

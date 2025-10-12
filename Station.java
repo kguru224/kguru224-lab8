@@ -1,22 +1,18 @@
 import java.util.ArrayList;
 
 /**
- * Station represents a single stop on a metro line.
- *
- * Each Station has a line color and name. It keeps references to a primary
+ * Station: single stop on the metro line. 
+ * Each Station has a line color and a name, it keeps reference to a primary
  * previous station and a primary next station. Subclasses (EndStation,
- * TransferStation) add or modify behavior.
+ * TransferStation) add or modify behavior.))
  *
- * The primary direction this project considers is "forward" using the
- * next pointers. TransferStation holds additional transfer connections
- * in an ArrayList called otherStations.
  */
 public class Station{
 
-    // The color/identifier for the line (e.g. "red", "orange", "purple")
+    // The color/identifier for the line
     protected String lineColor;
 
-    // The name of the station (e.g. "Metro Center")
+    // The name of the station
     protected String name;
 
     // Whether the station is currently in service (true) or closed (false)
@@ -51,7 +47,7 @@ public class Station{
     }
 
     /**
-     * connect this station's prev to s and set s.next to this station.
+     * connect this stations's prev to s and set s.next to this station. 
      */
     public void addPrev (Station s) {
         this.prev = s;
@@ -68,24 +64,21 @@ public class Station{
     }
 
     /**
-     * flip the inService flag. Useful for testing opening/closing a station.
+     * flip the inService flag.
      */
     public void switchAvailable() {
         inService = !inService;
     }
 
     /**
-     * convenience method that aliases addNext. Tests call connect(...)
-     * to express a forward line connection.
+     * convenience method that aliases addNext.
      */
     public void connect(Station s) {
         this.addNext(s);
     }
 
     /**
-     * toString must match the exact format used by the unit tests. The format
-     * is:
-     * STATION <Name>: <lineColor> line, in service: <true/false>, previous station: <prevName|none>, next station: <nextName|none>
+     * The format based on the test cases : STATION <Name>: <lineColor> line, in service: <true/false>, previous station: <prevName|none>, next station: <nextName|none>
      */
     @Override
     public String toString() {
@@ -125,10 +118,8 @@ public class Station{
     }
 
     /**
-     * Compute the number of stops (edges) between this station and dest.
-     * This is implemented recursively using the helper method and a visited
-     * list to avoid infinite loops (the metro graph contains cycles via
-     * transfers and end stations that point back).
+     * Count the number of stops between this station and the destination.
+     * Implemented using a recursive helper function and a visited list to avoid infine loops.
      *
      * The method returns -1 if no path is found; tests guarantee a path,
      * but defensive return is provided.

@@ -1,16 +1,11 @@
 import java.util.ArrayList;
 
 /**
- * TransferStation extends Station by holding a list of otherStations which
- * are the transfer connections (stations on other lines that transfer to
- * this station). The project expects that the TransferStation prints a
- * "Transfers:" block listing those connected stations.
+ * Extends Station by holding a list of otherStations which are transfer connections.
+ * The project expects that the TransferStation prints a "Transfers"
  */
 public class TransferStation extends Station{
 
-    // otherStations holds the transfer connections. These are not the
-    // primary prev/next (those are in prev/next fields), but additional
-    // alternate connections used when transferring between lines.
     public ArrayList<Station> otherStations;
 
 
@@ -21,9 +16,8 @@ public class TransferStation extends Station{
 
     /**
      * Add a transfer station that is "before" this transfer when considered
-     * as a transfer link. Tests expect that the added station's next pointer
-     * will point to this TransferStation so that when the added station is
-     * printed it shows next station: <TransferStation name>.
+     * as a transfer link. 
+     * When printed it shows next station: <TransferStation name>.
      */
    
 
@@ -37,10 +31,10 @@ public class TransferStation extends Station{
     }
 
     /**
-     * Add a transfer station that is "after" this transfer when considered
-     * as a transfer link. Tests expect the added station's prev pointer to
-     * point to this TransferStation so the transferred station prints the
-     * correct previous station.
+     * Add a transfer station that is "after" this transfer when considered as
+     * a transfer link. Tests expect the added station's prev pointer to point to
+     * this TransferStation so that the transferred station prints the correct previous
+     * station. 
      */
 
     public void addTransferStationNext(Station s) {
@@ -51,8 +45,7 @@ public class TransferStation extends Station{
     }
 
     /**
-     * toString prints the transfer info block. Example format expected by
-     * the unit tests:
+     * toString based on the unit test: 
      * TRANSFERSTATION Metro Center: orange/red/purple line, in service: true, previous station: McPherson Square, next station: Federal Triangle
      * 	Transfers: 
      * 	STATION Farragut North: red line, in service: true, previous station: Dupont Circle, next station: Metro Center
