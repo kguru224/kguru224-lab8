@@ -8,7 +8,7 @@
 public class EndStation extends Station{
 
     public EndStation (String lineColor, String name) {
-        super(lineColor, name);
+        super(lineColor, name); 
     }
 
     /**
